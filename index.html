@@ -203,19 +203,21 @@ function mine(){
   el.innerHTML='<div class="mys" style="--c:var('+c[2]+')"><div class="hd"><div class="big">'+num(k)+'</div><div><div class="pt">Tajemnica '+c[0].toLowerCase()+'</div><h2>'+esc(title(k))+'</h2></div></div>'+
     (m[0]?'<div class="ref">'+m[0]+'</div><p class="med">'+m[1]+'</p><div class="fr">Owoc tajemnicy: <b>'+m[2]+'</b></div>':'')+
     (others.length?'<div class="with">Razem z tobą: '+others.map(esc).join(', ')+'</div>':'')+
-    '<button type="button" class="done'+(done?' on':'')+'" id="dn"'+(busy?' disabled':'')+'>'+(done?'✓ Odmówione dziś':'Odmówiłem dziś dziesiątkę')+'</button><div class="st" id="st">'+(done?'Bóg zapłać! Kliknij ponownie, żeby cofnąć.':'')+'</div></div>';
+    '<button type="button" class="done'+(done?' on':'')+'" id="dn"'+(busy?' disabled':'')+'>'+(done?'✓ Odmówione dziś':'Odmówiłem dziś dziesiątkę')+'</button><div class="st" id="st">'+(done?'Bóg zapłać! Kliknij ponownie, żeby cofnąć.':'Zaznaczenie widzisz tylko ty, na tym telefonie.')+'</div></div>';
   document.getElementById('dn').addEventListener('click',toggle);
 }
+/* zaznaczenia tylko w tym telefonie – nic nie trafia do arkusza */
+function odmKey(){return 'rozaniec-odm-'+ymd()+'-'+norm(me)}
 function check(){
   if(!me)return;
-  var who=me;busy=true;mine();
-  call('czyOdmowione',[who,ymd()],function(v){if(who!==me)return;done=!!v;busy=false;mine()},function(){busy=false;mine()});
+  try{done=localStorage.getItem(odmKey())==='1'}catch(x){done=false}
+  busy=false;mine();
 }
 function toggle(){
-  if(busy||!me)return;busy=true;mine();
-  var who=me;
-  call('przelacz',[who,ymd()],function(v){if(who!==me)return;done=!!v;busy=false;mine()},
-    function(){busy=false;mine();var s=document.getElementById('st');if(s){s.textContent='Nie udało się zapisać – sprawdź internet i spróbuj ponownie.';s.className='st err'}});
+  if(!me)return;
+  done=!done;
+  try{if(done)localStorage.setItem(odmKey(),'1');else localStorage.removeItem(odmKey())}catch(x){}
+  mine();
 }
 try{me=localStorage.getItem('rozaniec-who')||''}catch(x){}
 /* osobisty link: ...?osoba=Imię Nazwisko */
