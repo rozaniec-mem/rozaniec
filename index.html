@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Różaniec MEM</title>
+<meta name="theme-color" content="#1B365D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Różaniec MEM">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1B365D;--mut:#5f6b80;--line:#e3e0d8;--gold:#9a7a3f;--ok:#2f7d4f;--hit:#fff1c4;
+--rad:#b8860b;--swi:#2f76ad;--bol:#a3283a;--chw:#6a4fa3}
+@media(prefers-color-scheme:dark){:root{--bg:#132a4a;--card:#1B365D;--ink:#f2f5fa;--mut:#a9bbd4;--line:#2d4c7a;--gold:#BD9B60;--ok:#6fcf97;--hit:#4a3f1a;
+--rad:#d9b56a;--swi:#8BB8E8;--bol:#e88a96;--chw:#c0a8ee}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.55 "Lato",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;margin:0;line-height:1.1}
+.w{max-width:720px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+.m{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:700}
+header h1{font-size:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-bottom:16px}
+label{font-weight:700;display:block;margin-bottom:6px}
+.srch{width:100%;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px "Lato",sans-serif}
+.sug{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sug li+li{border-top:1px solid var(--line)}
+.sug button{display:block;width:100%;text-align:left;padding:13px 14px;min-height:48px;background:var(--card);color:var(--ink);border:0;font-size:16px}
+.sug button:active{background:var(--hit)}
+.sug b{background:var(--hit);font-weight:700}
+.tog{display:block;width:100%;min-height:48px;margin:0 0 16px;border-radius:24px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:15px}
+[hidden]{display:none!important}
+.nores{color:var(--mut);font-size:15px;margin:10px 2px 0}
+.chosen{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chosen .nm{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700}
+.chg{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+select{width:100%;height:50px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px "Lato",sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mys{border-top:4px solid var(--c);margin-top:18px;padding-top:16px}
+.hd{display:flex;gap:14px;align-items:center}
+.big{flex:none;width:56px;height:56px;border-radius:50%;background:var(--c);color:var(--card);display:grid;place-items:center;font:700 24px/1 "Lato",sans-serif;font-variant-numeric:lining-nums}
+.pt{color:var(--c);font-weight:700;font-size:14px}
+.mys h2{font-size:28px}
+.ref{color:var(--gold);font-weight:700;font-size:14px;margin-top:14px}
+.med{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;line-height:1.45;margin:6px 0 10px}
+.fr,.with{font-size:15px;color:var(--mut)}.fr b{color:var(--ink)}
+.done{width:100%;min-height:56px;margin-top:18px;border-radius:28px;border:2px solid var(--ok);background:transparent;color:var(--ok);font-weight:700;font-size:17px}
+.done.on{background:var(--ok);color:var(--card)}
+.done:disabled{opacity:.55}
+.st{text-align:center;font-size:14px;color:var(--mut);min-height:22px;margin-top:8px}
+.empty{color:var(--mut);font-family:"Cormorant Garamond",serif;font-size:20px;margin:14px 0 0}
+.ttl{font-size:26px;margin:24px 0 10px}
+.part{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:16px 16px 6px;margin-bottom:14px}
+.part h3{color:var(--c);font-size:24px;margin-bottom:6px}
+.part ol{list-style:none;margin:0;padding:0}
+.part li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.part li:first-child{border-top:0}
+.bead{width:24px;height:24px;border-radius:50%;background:var(--c);color:var(--card);font:700 12px/1 "Lato",sans-serif;font-variant-numeric:lining-nums;display:grid;place-items:center;margin-top:1px}
+.t{font-weight:700;line-height:1.3}
+.p{grid-column:2;color:var(--mut);font-size:15px}
+.p .hit{background:var(--hit);color:var(--ink);font-weight:700;border-radius:4px;padding:0 3px}
+footer{text-align:center;padding:10px 0 48px}
+.int{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.4}.int b{color:var(--gold)}
+.end{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;margin-top:8px}
+.ptr{position:fixed;left:50%;top:0;transform:translate(-50%,-60px);z-index:9;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:8px 16px;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:8px;pointer-events:none;white-space:nowrap;opacity:0;transition:transform .2s,opacity .2s}
+.ptr.on{opacity:1}
+.ptr .sp{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%}
+.ptr.busy .sp{animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.upd{text-align:center;font-size:13px;color:var(--mut);margin:-4px 0 14px}
+.upd button{background:none;border:0;color:var(--gold);font:700 13px "Lato",sans-serif;padding:8px 6px;cursor:pointer}
+.load{text-align:center;color:var(--mut);padding:40px 0}
+.err{color:var(--bol)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header>
+    <div class="m" id="mies"></div>
+    <h1>Przydział tajemnic różańcowych</h1>
+  </header>
+  <div class="ptr" id="ptr" aria-live="polite"><span class="sp"></span><span id="ptrt">Pociągnij, aby odświeżyć</span></div>
+  <div id="app"><p class="load">Wczytuję…</p></div>
+</div>
+<script>
+(function(){
+var M={
+"Radosna 1: Zwiastowanie NMP":["Łk 1, 26–38","Maryja słyszy słowo, którego do końca nie rozumie, i mimo to mówi: „niech mi się stanie”. Poproś o odwagę, by i twoje „tak” Bogu było proste i całe.","pokora"],
+"Radosna 2: Nawiedzenie św. Elżbiety":["Łk 1, 39–56","Maryja niesie Jezusa w sobie i od razu wyrusza w drogę do kogoś, kto potrzebuje pomocy. Pomyśl, komu możesz dziś zanieść Chrystusa zwykłą życzliwością.","miłość bliźniego"],
+"Radosna 3: Narodzenie Pana Jezusa":["Łk 2, 1–20","Bóg przychodzi w stajni, w ciszy i ubóstwie. Zrób w sobie miejsce, które nie będzie zastawione niczym innym niż On.","ubóstwo ducha"],
+"Radosna 4: Ofiarowanie Pana Jezusa w świątyni":["Łk 2, 22–40","Maryja i Józef oddają Bogu to, co mają najcenniejszego. Symeon czekał całe życie i nie zwątpił. Oddaj Bogu swoje czekanie.","posłuszeństwo i czystość"],
+"Radosna 5: Odnalezienie Pana Jezusa w świątyni":["Łk 2, 41–52","Trzy dni szukania z bólem w sercu, a potem radość odnalezienia. Gdy Bóg wydaje się daleko, szukaj Go dalej – On jest „w sprawach Ojca”.","gorliwość w szukaniu Boga"],
+"Światła 1: Chrzest Pana Jezusa w Jordanie":["Mt 3, 13–17","Niebo się otwiera: „To jest mój Syn umiłowany”. Przez chrzest te słowa są też o tobie. Pozwól, by to ci wystarczyło.","wierność przyrzeczeniom chrzcielnym"],
+"Światła 2: Wesele w Kanie Galilejskiej":["J 2, 1–11","Maryja zauważa brak, zanim ktokolwiek inny. „Zróbcie wszystko, cokolwiek wam powie”. Powierz Jej to, czego ci dziś brakuje.","zaufanie Maryi"],
+"Światła 3: Głoszenie Królestwa Bożego":["Mk 1, 14–15","„Nawracajcie się i wierzcie w Ewangelię”. Nawrócenie to nie jednorazowy zryw, ale codzienne odwracanie się w stronę Boga.","nawrócenie"],
+"Światła 4: Przemienienie na górze Tabor":["Łk 9, 28–36","Uczniowie na chwilę widzą chwałę Jezusa, by przetrwać ciemność, która przyjdzie. Zachowaj w sercu chwile, w których Bóg był blisko.","pragnienie świętości"],
+"Światła 5: Ustanowienie Eucharystii":["Łk 22, 14–20","„To jest Ciało moje, które za was będzie wydane”. Jezus zostaje na zawsze w małym kawałku chleba. Przyjdź do Niego, a On cię umocni.","miłość do Eucharystii"],
+"Bolesna 1: Modlitwa w Ogrójcu":["Łk 22, 39–46","Jezus się boi, a mimo to mówi: „nie moja wola, lecz Twoja”. Gdy się lękasz, nie uciekaj od modlitwy – właśnie wtedy czuwaj z Nim.","zgoda na wolę Bożą"],
+"Bolesna 2: Biczowanie":["J 19, 1","Ciało Jezusa przyjmuje ciosy za nasze grzechy, także te przeciw czystości. Proś o siłę panowania nad sobą i o szacunek dla własnego ciała.","czystość"],
+"Bolesna 3: Ukoronowanie cierniem":["Mt 27, 27–31","Król w koronie z cierni, wyśmiany i milczący. Ofiaruj Mu upokorzenia i drwiny, które cię spotykają, i nie odpowiadaj złem.","pokora i odwaga"],
+"Bolesna 4: Droga krzyżowa":["J 19, 16–17","Jezus niesie krzyż krok po kroku, upada i wstaje. Twój krzyż też nie musi być niesiony bez upadków – ważne, by wstawać.","cierpliwość"],
+"Bolesna 5: Śmierć na krzyżu":["J 19, 25–30","„Wykonało się”. Pod krzyżem stoi Matka i umiłowany uczeń. Stań tam i ty, i oddaj Jezusowi wszystko, co jeszcze nie przebaczone.","przebaczenie"],
+"Chwalebna 1: Zmartwychwstanie":["Mk 16, 1–7","Kobiety idą do grobu z wonnościami, a znajdują pusty grób. Bóg ma ostatnie słowo także nad tym, co w tobie wydaje się martwe.","wiara"],
+"Chwalebna 2: Wniebowstąpienie":["Dz 1, 6–11","Jezus odchodzi, ale nie zostawia uczniów samych – posyła ich na cały świat. Patrz w niebo, ale miej ręce w pracy na ziemi.","nadzieja"],
+"Chwalebna 3: Zesłanie Ducha Świętego":["Dz 2, 1–4","Zalęknieni uczniowie zamknięci w wieczerniku stają się odważnymi świadkami. Zaproś Ducha Świętego tam, gdzie brakuje ci odwagi.","dary Ducha Świętego"],
+"Chwalebna 4: Wniebowzięcie NMP":["Ap 12, 1","Maryja jako pierwsza z ludzi jest cała u Boga, z duszą i ciałem. To zapowiedź tego, do czego i ty jesteś zaproszony.","pragnienie nieba"],
+"Chwalebna 5: Ukoronowanie NMP":["Ap 12, 1","Matka zostaje Królową, ale króluje służąc. Oddaj Jej swoje sprawy – Ona zna drogę do Syna najlepiej.","ufność w opiekę Maryi"]
+};
+var CZ=[["Radosna","Radosne","--rad"],["Światła","Światła","--swi"],["Bolesna","Bolesne","--bol"],["Chwalebna","Chwalebne","--chw"]];
+var KEYS=Object.keys(M);
+var app=document.getElementById('app'),D=null,me='',done=false,busy=false;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ymd(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function partOf(k){for(var i=0;i<CZ.length;i++)if(k.indexOf(CZ[i][0]+' ')===0)return CZ[i];return CZ[0]}
+function title(k){return k.replace(/^[^:]*:\s*/,'')}
+function num(k){var m=k.match(/\s(\d):/);return m?m[1]:''}
+function people(k){return D.osoby.filter(function(x){return x.t===k}).map(function(x){return x.o})}
+function myKey(){for(var i=0;i<D.osoby.length;i++)if(D.osoby[i].o===me)return D.osoby[i].t;return ''}
+
+/* Wklej tutaj adres aplikacji z Apps Script (kończy się na /exec): */
+var API_URL='https://script.google.com/macros/s/AKfycbwy1Fy4d3BgrwKozHBGKiGr6kZZtKqEFJhLIm3tkm0VXSPTmri94fe_PEe4IFUtxjgLtQ/exec';
+var srv=(window.google&&google.script&&google.script.run)?google.script.run:null;
+var MAP={pobierzDane:'dane',czyOdmowione:'czy',przelacz:'przelacz'};
+function call(fn,args,ok,bad){
+  if(API_URL&&!srv){
+    var u=API_URL+'?a='+MAP[fn]+(args.length?'&o='+encodeURIComponent(args[0])+'&d='+encodeURIComponent(args[1]):'')+'&_='+Date.now();
+    fetch(u).then(function(r){return r.json()}).then(function(j){if(j.ok)ok(fn==='pobierzDane'?j.dane:j.v);else (bad||function(){})(j.err)}).catch(function(e){(bad||function(){})(e)});
+    return;
+  }
+  if(!srv){setTimeout(function(){ok(DEMO[fn].apply(null,args))},200);return}
+  var r=srv.withSuccessHandler(ok).withFailureHandler(bad||function(){});r[fn].apply(r,args);
+}
+/* tryb podglądu poza Google – dane przykładowe */
+var DEMO={pobierzDane:function(){return{miesiac:'Grudzień 2026 (podgląd)',intencja:'W intencjach MEM oraz o zachowanie czystości dla nas.',zakonczenie:'Marana Tha. Z Panem Bogiem!',osoby:[{o:'Michał Zieliński',t:'Chwalebna 5: Ukoronowanie NMP'},{o:'Symeon Pakuła',t:'Chwalebna 5: Ukoronowanie NMP'},{o:'Mateo Marcińczyk',t:'Radosna 1: Zwiastowanie NMP'},{o:'Jakub Zieliński',t:'Bolesna 1: Modlitwa w Ogrójcu'},{o:'Karol Zieliński',t:'Bolesna 4: Droga krzyżowa'},{o:'br. Tomasz Mędrek',t:'Światła 2: Wesele w Kanie Galilejskiej'}]}},czyOdmowione:function(){return DEMO._d||false},przelacz:function(){DEMO._d=!DEMO._d;return DEMO._d}};
+
+function render(){
+  document.getElementById('mies').textContent=D.miesiac;
+  var names=D.osoby.map(function(x){return x.o}).sort(function(a,b){return a.localeCompare(b,'pl')});
+  var h='<div class="card" id="pk"></div><p class="upd">Odświeżono '+esc(stamp)+' · <button type="button" id="rf">Odśwież</button></p>';
+  if(me)h+='<button type="button" class="tog" id="tog">'+(showAll?'Ukryj cały przydział':'Pokaż cały przydział')+'</button>';
+  h+='<div id="all"'+(me&&!showAll?' hidden':'')+'><h2 class="ttl">Cały przydział</h2>';
+  CZ.forEach(function(c){
+    var ks=KEYS.filter(function(k){return k.indexOf(c[0]+' ')===0});
+    h+='<section class="part" style="--c:var('+c[2]+')"><h3>'+c[1]+'</h3><ol>'+ks.map(function(k){
+      var pp=people(k);
+      return '<li><span class="bead">'+num(k)+'</span><span class="t">'+esc(title(k))+'</span><span class="p">'+(pp.length?pp.map(function(o){return o===me?'<span class="hit">'+esc(o)+'</span>':esc(o)}).join(', '):'—')+'</span></li>'}).join('')+'</ol></section>';
+  });
+  h+='</div>';
+  h+='<footer>'+(D.intencja?'<div class="int"><b>Intencja:</b> '+esc(D.intencja)+'</div>':'')+(D.zakonczenie?'<div class="end">'+esc(D.zakonczenie)+'</div>':'')+'</footer>';
+  app.innerHTML=h;
+  document.getElementById('rf').addEventListener('click',function(){refresh()});
+  var tg=document.getElementById('tog');
+  if(tg)tg.addEventListener('click',function(){showAll=!showAll;document.getElementById('all').hidden=!showAll;tg.textContent=showAll?'Ukryj cały przydział':'Pokaż cały przydział'});
+  picker();
+  mine();
+}
+var q='',showAll=false;
+function norm(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l')}
+function picker(){
+  var pk=document.getElementById('pk');
+  if(me){
+    pk.innerHTML='<div class="chosen"><div><div class="pt" style="color:var(--mut)">Wybrana osoba</div><div class="nm">'+esc(me)+'</div></div><button type="button" class="chg" id="chg">Zmień osobę</button></div><div id="mine"></div>';
+    document.getElementById('chg').addEventListener('click',function(){me='';q='';showAll=false;try{localStorage.removeItem('rozaniec-who')}catch(x){}render();var i=document.getElementById('srch');if(i)i.focus()});
+    mine();return;
+  }
+  pk.innerHTML='<label for="srch">Kim jesteś?</label><input id="srch" class="srch" type="search" placeholder="Wpisz imię lub nazwisko…" autocomplete="off" autocapitalize="words" enterkeyhint="search"><div id="res"></div><p class="empty" id="hint">Zacznij pisać, a pokażę pasujące osoby.</p>';
+  var inp=document.getElementById('srch');inp.value=q;
+  inp.addEventListener('input',function(){q=inp.value;results()});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=document.querySelector('#res button');if(f)f.click()}});
+  results();
+}
+function results(){
+  var res=document.getElementById('res'),hint=document.getElementById('hint'),t=norm(q.trim());
+  if(!t){res.innerHTML='';hint.style.display='';return}
+  hint.style.display='none';
+  var parts=t.split(/\s+/);
+  var hits=D.osoby.map(function(x){return x.o}).filter(function(o,i,a){return a.indexOf(o)===i}).filter(function(o){
+    var words=norm(o).split(/[\s.]+/);
+    return parts.every(function(p){return words.some(function(w){return w.indexOf(p)===0})})
+  }).sort(function(a,b){return a.localeCompare(b,'pl')});
+  if(!hits.length){res.innerHTML='<p class="nores">Nie ma takiej osoby na liście. Sprawdź pisownię albo napisz do prowadzącego.</p>';return}
+  res.innerHTML='<ul class="sug">'+hits.slice(0,12).map(function(o){return '<li><button type="button" data-o="'+esc(o)+'">'+hl(o,parts)+'</button></li>'}).join('')+'</ul>';
+  Array.prototype.forEach.call(res.querySelectorAll('button'),function(b){b.addEventListener('click',function(){
+    me=b.getAttribute('data-o');try{localStorage.setItem('rozaniec-who',me)}catch(x){}done=false;render();check();window.scrollTo(0,0)})});
+}
+function hl(o,parts){
+  return o.split(/(\s+)/).map(function(w){
+    var n=norm(w);for(var i=0;i<parts.length;i++){if(parts[i]&&n.indexOf(parts[i])===0){var L=parts[i].length;return '<b>'+esc(w.slice(0,L))+'</b>'+esc(w.slice(L))}}return esc(w)}).join('');
+}
+function mine(){
+  var el=document.getElementById('mine'),k=myKey();
+  if(!el||!k)return;
+  var c=partOf(k),m=M[k]||['','',''],others=people(k).filter(function(o){return o!==me});
+  el.innerHTML='<div class="mys" style="--c:var('+c[2]+')"><div class="hd"><div class="big">'+num(k)+'</div><div><div class="pt">Tajemnica '+c[0].toLowerCase()+'</div><h2>'+esc(title(k))+'</h2></div></div>'+
+    (m[0]?'<div class="ref">'+m[0]+'</div><p class="med">'+m[1]+'</p><div class="fr">Owoc tajemnicy: <b>'+m[2]+'</b></div>':'')+
+    (others.length?'<div class="with">Razem z tobą: '+others.map(esc).join(', ')+'</div>':'')+
+    '<button type="button" class="done'+(done?' on':'')+'" id="dn"'+(busy?' disabled':'')+'>'+(done?'✓ Odmówione dziś':'Odmówiłem dziś dziesiątkę')+'</button><div class="st" id="st">'+(done?'Bóg zapłać! Kliknij ponownie, żeby cofnąć.':'')+'</div></div>';
+  document.getElementById('dn').addEventListener('click',toggle);
+}
+function check(){
+  if(!me)return;
+  var who=me;busy=true;mine();
+  call('czyOdmowione',[who,ymd()],function(v){if(who!==me)return;done=!!v;busy=false;mine()},function(){busy=false;mine()});
+}
+function toggle(){
+  if(busy||!me)return;busy=true;mine();
+  var who=me;
+  call('przelacz',[who,ymd()],function(v){if(who!==me)return;done=!!v;busy=false;mine()},
+    function(){busy=false;mine();var s=document.getElementById('st');if(s){s.textContent='Nie udało się zapisać – sprawdź internet i spróbuj ponownie.';s.className='st err'}});
+}
+try{me=localStorage.getItem('rozaniec-who')||''}catch(x){}
+/* osobisty link: ...?osoba=Imię Nazwisko */
+function param(cb){
+  if(window.google&&google.script&&google.script.url){google.script.url.getLocation(function(l){cb((l.parameter&&l.parameter.osoba)||'')});return}
+  try{cb(new URLSearchParams(location.search).get('osoba')||'')}catch(x){cb('')}
+}
+var stamp='';
+function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+var loading=false,ptr=document.getElementById('ptr'),ptrt=document.getElementById('ptrt');
+function refresh(done){
+  if(loading||!D){if(done)done();return}
+  loading=true;
+  call('pobierzDane',[],function(d){
+    D=d;stamp=hm();
+    if(me&&!D.osoby.some(function(x){return x.o===me}))me='';
+    loading=false;render();check();if(done)done();
+  },function(){loading=false;if(done)done(true)});
+}
+/* pociągnij w dół, aby odświeżyć */
+var y0=null,dy=0,LIM=70;
+function showPtr(t,y,busy){ptr.classList.toggle('on',y>8||busy);ptr.classList.toggle('busy',!!busy);ptrt.textContent=t;ptr.style.transform='translate(-50%,'+(Math.min(y,LIM+20)-50)+'px)'}
+document.addEventListener('touchstart',function(e){if(loading||window.scrollY>0||e.touches.length>1){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+document.addEventListener('touchmove',function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy<=0||window.scrollY>0){showPtr('',0);return}
+  if(e.cancelable&&dy>10)e.preventDefault();showPtr(dy>LIM?'Puść, aby odświeżyć':'Pociągnij, aby odświeżyć',dy*0.6)},{passive:false});
+document.addEventListener('touchend',function(){if(y0===null)return;y0=null;
+  if(dy*0.6>LIM*0.6&&dy>LIM){showPtr('Odświeżam…',LIM,true);refresh(function(err){showPtr(err?'Brak połączenia':'Odświeżono',LIM,false);setTimeout(function(){showPtr('',0)},err?1500:700)})}
+  else showPtr('',0);dy=0});
+/* po powrocie do aplikacji odśwież sam */
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')refresh()});
+param(function(po){
+ call('pobierzDane',[],function(d){
+  D=d;stamp=hm();
+  if(po){var f=D.osoby.filter(function(x){return norm(x.o)===norm(po)})[0];if(f){me=f.o;try{localStorage.setItem('rozaniec-who',me)}catch(x){}}}
+  if(me&&!D.osoby.some(function(x){return x.o===me}))me='';
+  render();check();
+ },function(){app.innerHTML='<p class="load err">Nie udało się wczytać przydziału. Odśwież stronę.</p>'});
+});
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!/script\.google|googleusercontent/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+</body>
+</html>
