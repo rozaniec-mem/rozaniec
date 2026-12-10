@@ -51,6 +51,7 @@ button{font:inherit;cursor:pointer}
 .mys h2{font-size:28px}
 .ref{color:var(--gold);font-weight:700;font-size:14px;margin-top:14px}
 .med{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;line-height:1.45;margin:6px 0 10px}
+.src{font-size:13px;color:var(--mut);font-style:italic;margin:-4px 0 10px}
 .fr,.with{font-size:15px;color:var(--mut)}.fr b{color:var(--ink)}
 .done{width:100%;min-height:56px;margin-top:18px;border-radius:28px;border:2px solid var(--ok);background:transparent;color:var(--ok);font-weight:700;font-size:17px}
 .done.on{background:var(--ok);color:var(--card)}
@@ -93,28 +94,7 @@ footer{text-align:center;padding:10px 0 48px}
 </div>
 <script>
 (function(){
-var M={
-"Radosna 1: Zwiastowanie NMP":["Łk 1, 26–38","Maryja słyszy słowo, którego do końca nie rozumie, i mimo to mówi: „niech mi się stanie”. Poproś o odwagę, by i twoje „tak” Bogu było proste i całe.","pokora"],
-"Radosna 2: Nawiedzenie św. Elżbiety":["Łk 1, 39–56","Maryja niesie Jezusa w sobie i od razu wyrusza w drogę do kogoś, kto potrzebuje pomocy. Pomyśl, komu możesz dziś zanieść Chrystusa zwykłą życzliwością.","miłość bliźniego"],
-"Radosna 3: Narodzenie Pana Jezusa":["Łk 2, 1–20","Bóg przychodzi w stajni, w ciszy i ubóstwie. Zrób w sobie miejsce, które nie będzie zastawione niczym innym niż On.","ubóstwo ducha"],
-"Radosna 4: Ofiarowanie Pana Jezusa w świątyni":["Łk 2, 22–40","Maryja i Józef oddają Bogu to, co mają najcenniejszego. Symeon czekał całe życie i nie zwątpił. Oddaj Bogu swoje czekanie.","posłuszeństwo i czystość"],
-"Radosna 5: Odnalezienie Pana Jezusa w świątyni":["Łk 2, 41–52","Trzy dni szukania z bólem w sercu, a potem radość odnalezienia. Gdy Bóg wydaje się daleko, szukaj Go dalej – On jest „w sprawach Ojca”.","gorliwość w szukaniu Boga"],
-"Światła 1: Chrzest Pana Jezusa w Jordanie":["Mt 3, 13–17","Niebo się otwiera: „To jest mój Syn umiłowany”. Przez chrzest te słowa są też o tobie. Pozwól, by to ci wystarczyło.","wierność przyrzeczeniom chrzcielnym"],
-"Światła 2: Wesele w Kanie Galilejskiej":["J 2, 1–11","Maryja zauważa brak, zanim ktokolwiek inny. „Zróbcie wszystko, cokolwiek wam powie”. Powierz Jej to, czego ci dziś brakuje.","zaufanie Maryi"],
-"Światła 3: Głoszenie Królestwa Bożego":["Mk 1, 14–15","„Nawracajcie się i wierzcie w Ewangelię”. Nawrócenie to nie jednorazowy zryw, ale codzienne odwracanie się w stronę Boga.","nawrócenie"],
-"Światła 4: Przemienienie na górze Tabor":["Łk 9, 28–36","Uczniowie na chwilę widzą chwałę Jezusa, by przetrwać ciemność, która przyjdzie. Zachowaj w sercu chwile, w których Bóg był blisko.","pragnienie świętości"],
-"Światła 5: Ustanowienie Eucharystii":["Łk 22, 14–20","„To jest Ciało moje, które za was będzie wydane”. Jezus zostaje na zawsze w małym kawałku chleba. Przyjdź do Niego, a On cię umocni.","miłość do Eucharystii"],
-"Bolesna 1: Modlitwa w Ogrójcu":["Łk 22, 39–46","Jezus się boi, a mimo to mówi: „nie moja wola, lecz Twoja”. Gdy się lękasz, nie uciekaj od modlitwy – właśnie wtedy czuwaj z Nim.","zgoda na wolę Bożą"],
-"Bolesna 2: Biczowanie":["J 19, 1","Ciało Jezusa przyjmuje ciosy za nasze grzechy, także te przeciw czystości. Proś o siłę panowania nad sobą i o szacunek dla własnego ciała.","czystość"],
-"Bolesna 3: Ukoronowanie cierniem":["Mt 27, 27–31","Król w koronie z cierni, wyśmiany i milczący. Ofiaruj Mu upokorzenia i drwiny, które cię spotykają, i nie odpowiadaj złem.","pokora i odwaga"],
-"Bolesna 4: Droga krzyżowa":["J 19, 16–17","Jezus niesie krzyż krok po kroku, upada i wstaje. Twój krzyż też nie musi być niesiony bez upadków – ważne, by wstawać.","cierpliwość"],
-"Bolesna 5: Śmierć na krzyżu":["J 19, 25–30","„Wykonało się”. Pod krzyżem stoi Matka i umiłowany uczeń. Stań tam i ty, i oddaj Jezusowi wszystko, co jeszcze nie przebaczone.","przebaczenie"],
-"Chwalebna 1: Zmartwychwstanie":["Mk 16, 1–7","Kobiety idą do grobu z wonnościami, a znajdują pusty grób. Bóg ma ostatnie słowo także nad tym, co w tobie wydaje się martwe.","wiara"],
-"Chwalebna 2: Wniebowstąpienie":["Dz 1, 6–11","Jezus odchodzi, ale nie zostawia uczniów samych – posyła ich na cały świat. Patrz w niebo, ale miej ręce w pracy na ziemi.","nadzieja"],
-"Chwalebna 3: Zesłanie Ducha Świętego":["Dz 2, 1–4","Zalęknieni uczniowie zamknięci w wieczerniku stają się odważnymi świadkami. Zaproś Ducha Świętego tam, gdzie brakuje ci odwagi.","dary Ducha Świętego"],
-"Chwalebna 4: Wniebowzięcie NMP":["Ap 12, 1","Maryja jako pierwsza z ludzi jest cała u Boga, z duszą i ciałem. To zapowiedź tego, do czego i ty jesteś zaproszony.","pragnienie nieba"],
-"Chwalebna 5: Ukoronowanie NMP":["Ap 12, 1","Matka zostaje Królową, ale króluje służąc. Oddaj Jej swoje sprawy – Ona zna drogę do Syna najlepiej.","ufność w opiekę Maryi"]
-};
+var M={"Radosna 1: Zwiastowanie NMP": ["Łk 1, 26–38", "Męska dojrzałość zaczyna się od odwagi przyjęcia Bożego planu i odpowiedzi nie tylko słowem, ale konkretnym czynem.", "Posłuszeństwo woli Bożej"], "Radosna 2: Nawiedzenie św. Elżbiety": ["Łk 1, 39–56", "Prawdziwa wiara wyprowadza nas z egoizmu i popycha do bezinteresownej pomocy tam, gdzie jesteśmy potrzebni.", "Braterska służba i miłość bliźniego"], "Radosna 3: Narodzenie Pana Jezusa": ["Łk 2, 1–20", "Od św. Józefa uczymy się cichej siły, która chroni rodzinę i buduje bezpieczny dom otwarty na życie.", "Odpowiedzialność za rodzinę"], "Radosna 4: Ofiarowanie Pana Jezusa w świątyni": ["Łk 2, 22–40", "Dojrzałe ojcostwo polega na oddawaniu Bogu wszystkiego, co najcenniejsze – naszych bliskich i codziennej pracy.", "Czystość serca i zawierzenie"], "Radosna 5: Odnalezienie Pana Jezusa w świątyni": ["Łk 2, 41–52", "W zgiełku obowiązków zatrzymaj się na modlitwie, aby w Ewangelii na nowo odnaleźć swój życiowy kompas.", "Wierność modlitwie"], "Światła 1: Chrzest Pana Jezusa w Jordanie": ["Mt 3, 13–17", "Nasza wartość nie zależy od sukcesów ani opinii innych, lecz od tego, że jesteśmy ukochanymi synami Boga.", "Świadomość godności dziecka Bożego"], "Światła 2: Wesele w Kanie Galilejskiej": ["J 2, 1–11", "Prośmy Maryję, by w naszych małżeństwach i relacjach nigdy nie zabrakło wina cierpliwości, szacunku i zaangażowania.", "Troska o jedność w małżeństwie"], "Światła 3: Głoszenie Królestwa Bożego": ["Mk 1, 14–15", "Siła mężczyzny nie wyraża się w dominacji, lecz w sile prawdy, nawróconego serca i odrzuceniu wszelkiej przemocy.", "Nawrócenie i odrzucenie gniewu"], "Światła 4: Przemienienie na górze Tabor": ["Łk 9, 28–36", "Modlitwa pozwala spojrzeć ponad codzienny chaos i nabrać duchowej mocy do podjęcia naszych obowiązków.", "Odwaga i duchowa jasność"], "Światła 5: Ustanowienie Eucharystii": ["Łk 22, 14–20", "Prawdziwe przywództwo to służba aż do oddania samego siebie jako daru dla żony, dzieci i przyjaciół.", "Ofiarna miłość i służba"], "Bolesna 1: Modlitwa w Ogrójcu": ["Łk 22, 39–46", "Kiedy przychodzi lęk i ciężar odpowiedzialności, prawdziwy wojownik ducha nie ucieka w samotność, lecz klęka przed Bogiem.", "Wytrwałość w trudnościach"], "Bolesna 2: Biczowanie": ["J 19, 1", "Cierpienie Chrystusa wzywa nas do stania w obronie godności każdego słabszego i skrzywdzonego człowieka.", "Opanowanie i obrona słabszych"], "Bolesna 3: Ukoronowanie cierniem": ["Mt 27, 27–31", "Zrezygnujmy z pychy i chęci stawiania zawsze na swoim na rzecz pokory, która leczy rany i buduje jedność.", "Pokora i rezygnacja z pychy"], "Bolesna 4: Droga krzyżowa": ["J 19, 16–17", "Idąc za Jezusem, uczymy się wytrwałości i niesienia naszych codziennych obowiązków oraz krzyży bez narzekania.", "Cierpliwość w codziennych trudach"], "Bolesna 5: Śmierć na krzyżu": ["J 19, 25–30", "Prośmy o męskie serce zdolne do przebaczenia, które potrafi kończyć spory i budować pokój.", "Zdolność do przebaczenia"], "Chwalebna 1: Zmartwychwstanie": ["Mk 16, 1–7", "Żadna porażka nie jest silniejsza od Chrystusa, który daje nam niezachwianą nadzieję na powstanie z każdego upadku.", "Niezłomna wiara i nadzieja"], "Chwalebna 2: Wniebowstąpienie": ["Dz 1, 6–11", "Chrystus posyła nas, byśmy bez wstydu byli Jego odważnymi świadkami w naszych domach i miejscach pracy.", "Odwaga wyznawania wiary"], "Chwalebna 3: Zesłanie Ducha Świętego": ["Dz 2, 1–4", "Otwórzmy się na prowadzenie Ducha Świętego, abyśmy potrafili mądrze i z mocą przewodzić naszym rodzinom.", "Mądrość i męstwo"], "Chwalebna 4: Wniebowzięcie NMP": ["Ap 12, 1", "Maryja uczy nas wierności powołaniu i przypomina, że z różańcem w dłoni nigdy nie idziemy przez życie sami.", "Wierność powołaniu"], "Chwalebna 5: Ukoronowanie NMP": ["Ap 12, 1", "Powierzmy Królowej Pokoju nasze rodziny i ojczyznę, prosząc o braterstwo i prawość aż do końca.", "Zawierzenie Maryi i troska o pokój"]};
 var CZ=[["Radosna","Radosne","--rad"],["Światła","Światła","--swi"],["Bolesna","Bolesne","--bol"],["Chwalebna","Chwalebne","--chw"]];
 var KEYS=Object.keys(M);
 var app=document.getElementById('app'),D=null,me='',done=false,busy=false;
@@ -127,7 +107,7 @@ function people(k){return D.osoby.filter(function(x){return x.t===k}).map(functi
 function myKey(){for(var i=0;i<D.osoby.length;i++)if(D.osoby[i].o===me)return D.osoby[i].t;return ''}
 
 /* Wklej tutaj adres aplikacji z Apps Script (kończy się na /exec): */
-var API_URL='https://script.google.com/macros/s/AKfycbwy1Fy4d3BgrwKozHBGKiGr6kZZtKqEFJhLIm3tkm0VXSPTmri94fe_PEe4IFUtxjgLtQ/exec';
+var API_URL='https://script.google.com/macros/s/AKfycbz3gFyjOEgDgy7PPCvyv3HJ9eL9sSncViwM4N8ogovkD2mKU3FLNmVcDPltMg0Zk7KR6A/exec';
 var srv=(window.google&&google.script&&google.script.run)?google.script.run:null;
 var MAP={pobierzDane:'dane',czyOdmowione:'czy',przelacz:'przelacz'};
 function call(fn,args,ok,bad){
@@ -199,9 +179,9 @@ function hl(o,parts){
 function mine(){
   var el=document.getElementById('mine'),k=myKey();
   if(!el||!k)return;
-  var c=partOf(k),m=M[k]||['','',''],others=people(k).filter(function(o){return o!==me});
+  var c=partOf(k),R=(D.rozw&&D.rozw[k])||null,m=R?[R.f,R.r,R.o,R.z]:(M[k]||['','','']),others=people(k).filter(function(o){return o!==me});
   el.innerHTML='<div class="mys" style="--c:var('+c[2]+')"><div class="hd"><div class="big">'+num(k)+'</div><div><div class="pt">Tajemnica '+c[0].toLowerCase()+'</div><h2>'+esc(title(k))+'</h2></div></div>'+
-    (m[0]?'<div class="ref">'+m[0]+'</div><p class="med">'+m[1]+'</p><div class="fr">Owoc tajemnicy: <b>'+m[2]+'</b></div>':'')+
+    (m[0]?'<div class="ref">'+esc(m[0])+'</div>':'')+(m[1]?'<p class="med">'+esc(m[1])+'</p>':'')+(m[3]?'<div class="src">'+esc(m[3])+'</div>':'')+(m[2]?'<div class="fr">Owoc tajemnicy: <b>'+esc(m[2])+'</b></div>':'')+
     (others.length?'<div class="with">Razem z tobą: '+others.map(esc).join(', ')+'</div>':'')+
     '<button type="button" class="done'+(done?' on':'')+'" id="dn"'+(busy?' disabled':'')+'>'+(done?'✓ Odmówione dziś':'Odmówiłem dziś dziesiątkę')+'</button><div class="st" id="st">'+(done?'Bóg zapłać! Kliknij ponownie, żeby cofnąć.':'Zaznaczenie widzisz tylko ty, na tym telefonie.')+'</div></div>';
   document.getElementById('dn').addEventListener('click',toggle);
